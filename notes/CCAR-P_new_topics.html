@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCAR-P new topics</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--text:#1f2328;--muted:#6b6f76;--line:#e3e1db;--accent:#b4532a;--mark:#ffe97a;--btn:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#16171a;--card:#1f2125;--text:#e7e7e4;--muted:#9a9ea6;--line:#34373d;--accent:#e58a5f;--mark:#6b5b00;--btn:#272a2f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"PingFang SC","Hiragino Sans","Microsoft YaHei",system-ui,sans-serif;line-height:1.8}
+a{color:var(--accent)}
+main{max-width:1060px;margin:0 auto;padding:18px 16px 90px}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:12px;font-size:14px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 28px 28px;overflow-wrap:anywhere}
+.doc h1{font-size:24px;line-height:1.5}
+.doc h2{font-size:20px;margin-top:32px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.doc h3{font-size:17px;margin-top:24px}
+.doc h4{font-size:15.5px}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left;overflow-wrap:break-word}
+th{background:var(--bg)}
+blockquote{margin:12px 0;padding:4px 14px;border-left:3px solid var(--line);color:var(--muted);font-size:14.5px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--bg);padding:1px 4px;border-radius:4px}
+pre{background:var(--bg);padding:12px;border-radius:8px;overflow-x:auto}
+pre code{padding:0}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+summary{cursor:pointer;color:var(--muted)}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 18px;margin-bottom:12px;font-size:14px}
+.toc a{display:block;text-decoration:none}
+.toc a.l3{padding-left:18px}
+.float{position:fixed;right:14px;bottom:14px;display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.float input{width:80px;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--btn);color:var(--text)}
+@media (max-width:640px){.doc{padding:4px 14px 20px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<main><div class="top"><a href="../index.html">🏠 Home</a></div><article class="doc"><h1 id="h0">CCAR-P Supplementary Notes: Topics New to the Updated Exam Guide</h1>
+<blockquote><p><strong>Self-written study material. Not real exam questions and not official courseware.</strong> Based on version 1.1 of the exam guide, covering selected topics. Product details were checked against Anthropic documentation when written; products change quickly.</p></blockquote>
+<h2 id="h1">0. Start Here</h2>
+<p>Key terms covered here: idempotency, rate limit, fallback, LLM judge, position bias, migration, residency, tenant, contextual retrieval, plugin / marketplace, managed settings, hooks, compaction, memory tool, Bedrock / Vertex / Foundry. Prompt injection is covered too.</p>
+<div class="tw"><table><thead><tr><th>Domain</th><th>Weight</th><th>Sections here</th></tr></thead><tbody><tr><td>3 Integration</td><td><strong>21%</strong></td><td>6–10</td></tr><tr><td>1 Solution Design and Architecture</td><td><strong>18%</strong></td><td>1–4</td></tr><tr><td>4 Evaluation, Testing and Optimization</td><td>17%</td><td>10–13</td></tr><tr><td>5 Governance, Safety and Risk</td><td>16%</td><td>14–16</td></tr><tr><td>2 Models, Prompting and Context</td><td>13%</td><td>5</td></tr><tr><td>7 Developer Productivity</td><td>8%</td><td>17–18</td></tr><tr><td>6 Stakeholder Communication</td><td>7%</td><td>Not covered here</td></tr></tbody></table></div>
+<h3 id="h2">A general method for Professional-level questions</h3>
+<ol start="1">
+<li>Find the <strong>hard constraints</strong> first (regulation, data boundary, SLA, budget). Eliminate options that violate them.
+</li>
+<li>Find <strong>which layer holds the root cause</strong>. Fix retry problems in the retry layer, permission problems in the permission layer.
+</li>
+<li>Controls <mark>enforced by code or configuration</mark> beat "asking the model in the system prompt".
+</li>
+<li>Be wary of options claiming "no trade-offs" or "completely solves".
+</li>
+<li>Within the constraints, choose the <strong>cheapest, narrowest</strong> change.
+</li></ol>
+<h2 id="h3">Domain 1: Solution Design and Architecture</h2>
+<a id="q1"></a>
+<h3 id="h4">1. Choosing a deployment surface (Anthropic API / Bedrock / Vertex AI / Foundry)</h3>
+<p><strong>Tested:</strong> choosing a surface under residency, compliance, model/feature availability and operational ownership constraints, and stating the cost.</p>
+<div class="tw"><table><thead><tr><th>Feature</th><th>Anthropic API</th><th>Amazon Bedrock</th><th>Google Vertex AI</th><th>Microsoft Foundry</th></tr></thead><tbody><tr><td>Messages, tool use, prompt caching, structured output</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Claude Managed Agents (beta)</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td></tr><tr><td>Message Batches</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td></tr><tr><td>Files API</td><td>✓</td><td>✗</td><td>✗</td><td>Some deployment types</td></tr><tr><td>Code execution (server tool)</td><td>✓</td><td>✗</td><td>✗</td><td>Some deployment types</td></tr><tr><td>MCP connector (beta)</td><td>✓</td><td>✗</td><td>✗</td><td>beta</td></tr><tr><td><code>inference_geo</code> parameter</td><td>✓</td><td>✗ (use regions)</td><td>✗ (use regions)</td><td>✗</td></tr><tr><td>Data processor</td><td>Anthropic</td><td>Cloud provider</td><td>Cloud provider</td><td>Anthropic</td></tr><tr><td>Model retirement schedule</td><td>Anthropic</td><td>Cloud provider</td><td>Cloud provider</td><td>Follows Anthropic</td></tr></tbody></table></div>
+<p>Anthropic-operated channels such as Claude Platform on AWS also exist and are close to the Anthropic API; the guide names the four above.</p>
+<p><strong>Rules:</strong></p>
+<ul>
+<li>"Customer data must stay <mark>inside the existing cloud boundary</mark>, already attested there" → that cloud's surface. Residency is a hard constraint.
+</li>
+<li>"Need new features immediately" or "want Anthropic to host the agent loop" → Anthropic API (Managed Agents for hosted agents).
+</li>
+<li>When they conflict, the hard constraint wins and you <strong>state the trade-off</strong> (feature lag; you own the loop and session state).
+</li></ul>
+<p><strong>Traps:</strong> zero data retention (ZDR) governs how long data is kept, <strong>not</strong> where it is processed. Do not assume all surfaces have the same features.</p>
+<a id="q2"></a>
+<h3 id="h5">2. Choosing an agent runtime</h3>
+<div class="tw"><table><thead><tr><th>Runtime</th><th>Who writes the loop</th><th>Where it runs / who manages state</th><th>Fits</th></tr></thead><tbody><tr><td>Own loop on the Messages API (or SDK tool runner)</td><td>You</td><td>Your infrastructure and state</td><td>Full control; works on any surface</td></tr><tr><td>Self-hosted Agent SDK / headless Claude Code</td><td>The SDK provides the Claude Code harness</td><td>You host</td><td>Ready-made file and shell tools, permissions, hooks; CI</td></tr><tr><td>Claude Managed Agents</td><td>Anthropic</td><td>Anthropic hosts loop and per-session sandbox; state persists</td><td>Long-running work without operating sessions</td></tr></tbody></table></div>
+<p><strong>Rules:</strong></p>
+<ul>
+<li>"No session state or scaling to manage" → Managed Agents.
+</li>
+<li>"Need ZDR or HIPAA" → <strong>not</strong> standard Managed Agents (history is kept until you delete it).
+</li>
+<li>"Tools must execute in our VPC" → self-hosted runtime, or Managed Agents with a self-hosted sandbox (tools run with you, the loop stays at Anthropic).
+</li>
+<li>"Fixed, auditable steps" → no agent runtime; a code-orchestrated workflow.
+</li></ul>
+<a id="q3"></a>
+<h3 id="h6">3. Task allocation and end-to-end assessment</h3>
+<p>Allocate by <mark>reversibility, risk and accountability</mark>.</p>
+<div class="tw"><table><thead><tr><th>Task type</th><th>Owner</th></tr></thead><tbody><tr><td>Reading, synthesizing, drafting, classifying; errors easy to catch</td><td>Claude</td></tr><tr><td>Amount calculations, permission checks, format validation with fixed rules</td><td>Code</td></tr><tr><td>Irreversible, high-risk, needs an accountable person</td><td>Human decides; Claude supplies material</td></tr></tbody></table></div>
+<p><strong>End-to-end questions</strong> ask what breaks first at 10x load or with untrusted input. Common first bottlenecks: the human review queue; a synchronous serial chain; a shared high-privilege service account; the orchestrator's context; organization rate limits.</p>
+<p><strong>Method:</strong> push the stated load through input, processing, output and feedback and compute which exceeds its limit first. Do not pick "a stronger model" by instinct.</p>
+<a id="q4"></a>
+<h3 id="h7">4. Architecture patterns, orchestrators and subagents</h3>
+<div class="tw"><table><thead><tr><th>Pattern</th><th>When</th></tr></thead><tbody><tr><td>Single augmented LLM call</td><td>One call suffices</td></tr><tr><td>Workflow (code controls steps)</td><td>Steps known; predictability and audit required</td></tr><tr><td>Agent (model decides next step)</td><td>Steps cannot be known in advance; errors recoverable</td></tr><tr><td>Skills</td><td>A method reused across settings, loaded when needed</td></tr><tr><td>Orchestrator + subagents</td><td>Independent subtasks needing lots of context or different tools</td></tr></tbody></table></div>
+<p>Choose the <strong>simplest</strong> pattern that meets requirements.</p>
+<p><strong>Decomposition fails in three places:</strong></p>
+<ol start="1">
+<li><strong>Task boundaries:</strong> vague subtasks cause duplication or gaps. State goal, scope, exclusions and return format.
+</li>
+<li><strong>Control flow:</strong> silent continuation after a subagent fails. Return structured status and retry individually.
+</li>
+<li><strong>Synthesis:</strong> conflicts flattened and gaps unmarked. Keep sources and mark coverage gaps.
+</li></ol>
+<p><strong>Observability:</strong> give every subtask a shared trace ID and record inputs, tool calls and results.</p>
+<h2 id="h8">Domain 2: Models, Prompting and Context</h2>
+<a id="q5"></a>
+<h3 id="h9">5. Cache breakpoints, context lifecycle, reasoning effort</h3>
+<p><strong>Prompt caching is prefix matching.</strong> Render order is <code>tools</code> → <code>system</code> → <code>messages</code>; any byte change invalidates everything after it.</p>
+<ul>
+<li><mark>Stable content first, changing content last</mark>; put the breakpoint at the end of the stable part.
+</li>
+<li>Up to 4 breakpoints per request; 5-minute and 1-hour TTLs.
+</li>
+<li>Cache writes cost more than normal input (about 1.25x for 5 minutes, 2x for 1 hour); reads are cheap (about 0.1x or less).
+</li>
+<li>Prefixes that are too short are silently not cached.
+</li>
+<li>Common silent invalidators: timestamps or request IDs at the start, unstable tool order, switching model or tools mid-conversation.
+</li>
+<li>Verify with <code>usage.cache_read_input_tokens</code>.
+</li></ul>
+<p><strong>Three tools for long-running agents:</strong></p>
+<div class="tw"><table><thead><tr><th>Tool</th><th>What it does</th><th>Solves</th></tr></thead><tbody><tr><td>Context editing</td><td><strong>Clears</strong> old tool results or thinking</td><td>Bulky stale results</td></tr><tr><td>Compaction</td><td><strong>Summarizes</strong> earlier conversation near the limit</td><td>Conversation too long</td></tr><tr><td>Memory tool</td><td>Writes state to external memory your app stores</td><td>Continuity <strong>across sessions</strong></td></tr></tbody></table></div>
+<p><strong>Effort:</strong> low for simple steps and subagents, high for hard reasoning and long coding. Allocate per step using eval data.</p>
+<h2 id="h10">Domain 3: Integration</h2>
+<a id="q6"></a>
+<h3 id="h11">6. Least privilege and authentication</h3>
+<p>Three moves: <strong>remove</strong> unused tools; <strong>narrow</strong> scope (read-only; replace arbitrary SQL or shell with fixed-parameter tools; per-subagent tool sets); <strong>change access style</strong> (on-demand discovery via tool search).</p>
+<div class="tw"><table><thead><tr><th>Risk</th><th>Mitigation</th></tr></thead><tbody><tr><td>All users share a high-privilege service account</td><td>Delegate as the <mark>end user</mark>; downstream enforces</td></tr><tr><td>Secrets in the system prompt or context</td><td>Keep in a secret manager; inject in the tool layer</td></tr><tr><td>MCP server passes client tokens downstream</td><td>Forbidden by spec; accept only tokens issued to the server</td></tr><tr><td>Confused deputy</td><td>Per-client consent; validate redirect URIs</td></tr><tr><td>Requesting all scopes at once</td><td>Start minimal, elevate when needed</td></tr></tbody></table></div>
+<p><strong>Trap:</strong> asking the model to access only the user's own data is not access control.</p>
+<a id="q7"></a>
+<h3 id="h12">7. Connection mechanisms and progressive disclosure</h3>
+<div class="tw"><table><thead><tr><th>Mechanism</th><th>Fits</th><th>Cost</th></tr></thead><tbody><tr><td>Direct API / CLI</td><td>One app, few fixed operations, latency sensitive</td><td>Each app implements it</td></tr><tr><td>MCP</td><td>One capability <mark>reused by many clients and teams</mark> with unified discovery and auth</td><td>A service to operate</td></tr><tr><td>Agent handoff</td><td>The other side needs its own context, expertise or permission boundary, with stateful work</td><td>Latency, harder debugging</td></tr></tbody></table></div>
+<p>Many tools or lots of knowledge with little used each time → progressive disclosure (tool search, Skills). Small content used nearly every time and latency sensitive → load once and cache.</p>
+<a id="q8"></a>
+<h3 id="h13">8. Retrieval architecture and performance constraints</h3>
+<div class="tw"><table><thead><tr><th>Corpus and queries</th><th>Choice</th></tr></thead><tbody><tr><td>Small (about 200k tokens / 500 pages) and stable</td><td>Full text in context + prompt caching; no RAG</td></tr><tr><td>Large, fairly static, mostly semantic Q&amp;A</td><td>Pre-built index RAG</td></tr><tr><td>Fast changing, structured, exact or multi-hop (codebases, order systems)</td><td>Agentic search with tools</td></tr></tbody></table></div>
+<p><strong>Contextual retrieval:</strong> add context describing where each chunk sits before building embedding and BM25 indexes. Published figures: about 49% fewer retrieval failures, about 67% with reranking. Think of it when chunks lose context or exact terms such as error codes are missed.</p>
+<p><strong>Relieve the binding constraint:</strong> confirm whether it is <mark>accuracy or latency</mark>.</p>
+<div class="tw"><table><thead><tr><th>Constraint</th><th>Options</th></tr></thead><tbody><tr><td>Latency</td><td>Prompt caching, retrieve less, parallel tool calls, smaller model or lower effort; streaming only improves time to first token</td></tr><tr><td>Accuracy</td><td>Check retrieval first (raise recall, rerank); then a larger model or more effort</td></tr></tbody></table></div>
+<p>Batching is cheap but slow and <strong>never</strong> solves latency.</p>
+<a id="q9"></a>
+<h3 id="h14">9. Production reliability: rate limits, retries, idempotency, fallback</h3>
+<p><strong>Rate limits:</strong> requests (RPM), input tokens (ITPM) and output tokens (OTPM) per minute, replenished as a token bucket.</p>
+<ul>
+<li>Cache reads generally do <strong>not</strong> count toward ITPM, so caching raises throughput.
+</li>
+<li>Over limit returns 429; with <code>retry-after</code>, <mark>wait that long</mark>.
+</li>
+<li>Sudden traffic spikes can also 429 (ramp limits): ramp gradually and spread batch work.
+</li>
+<li>A monthly spend cap 429 has <strong>no</strong> <code>retry-after</code>; retrying is useless.
+</li>
+<li>529 means overloaded and is transient.
+</li></ul>
+<div class="tw"><table><thead><tr><th>Situation</th><th>Action</th></tr></thead><tbody><tr><td>429, 5xx, 529, network errors, timeouts</td><td>Exponential backoff with jitter and a maximum</td></tr><tr><td>400, 401, 403, 404</td><td>Do not retry; fix the request or config</td></tr><tr><td><code>stop_reason</code> <code>refusal</code> or <code>max_tokens</code></td><td>HTTP 200; handle separately</td></tr></tbody></table></div>
+<p>SDKs already retry; adding your own layer multiplies attempts.</p>
+<p><strong>Idempotency (important; official sample question 2 tests it):</strong> side-effecting tools may <strong>succeed while the client times out</strong>, so retries duplicate.</p>
+<ul>
+<li>Give each business operation an <mark>idempotency key</mark> created before the first attempt and <strong>reused</strong> on retries (e.g. derived from the expense ID).
+</li>
+<li>The tool records results and returns the original for repeats.
+</li>
+<li>Wrong: longer timeouts, asking the model to check first, a new key per retry.
+</li></ul>
+<p><strong>Fallback routing:</strong> switch when the primary fails. <mark>Evaluate the fallback beforehand</mark>, add a circuit breaker and log fallback traffic. Read-only features may degrade; side-effecting operations should queue.</p>
+<a id="q10"></a>
+<h3 id="h15">10. Monitoring gaps and root cause</h3>
+<p>All HTTP 200 but wrong answers means infrastructure metrics are not enough.</p>
+<div class="tw"><table><thead><tr><th>Failure</th><th>Monitoring that exposes it</th></tr></thead><tbody><tr><td>Content quality drop</td><td>Online sampled scoring, user feedback, golden set regression</td></tr><tr><td>Looping agent, cost spike</td><td>Turns and tokens per task with alerts</td></tr><tr><td>A tool silently returning empty</td><td>Per-tool error and empty rates</td></tr><tr><td>Ignored subagent failure</td><td>End-to-end traces with subtask status</td></tr><tr><td>Cache invalidation</td><td>Cache hit rate</td></tr><tr><td>Truncation or refusal</td><td><code>stop_reason</code> distribution</td></tr></tbody></table></div>
+<p><strong>From traces, ask in order:</strong></p>
+<ol start="1">
+<li>Was the needed material <mark>retrieved</mark>? No → retrieval.
+</li>
+<li>It was in context but the answer contradicts or invents? → grounding.
+</li>
+<li>Did a tool return errors or wrong data? → tool.
+</li>
+<li>Misread the same way every time? → prompt ambiguity.
+</li>
+<li>Material and instructions clear, reasoning still wrong? → model tier or effort.
+</li></ol>
+<h2 id="h16">Domain 4: Evaluation, Testing and Optimization</h2>
+<a id="q11"></a>
+<h3 id="h17">11. Eval design and LLM judge bias</h3>
+<p><strong>Derive evals from business outcomes:</strong> what decision they support, success criteria from outcomes, cases sampled from the <strong>real distribution</strong> plus high-risk edges.</p>
+<p><strong>Coverage gaps:</strong> after an incident ask which dimension is missing (accuracy, grounding, latency, cost, safety, security) and what is scored (only final answers, not tool calls).</p>
+<div class="tw"><table><thead><tr><th>Judge bias</th><th>Symptom</th><th>Correction</th></tr></thead><tbody><tr><td>Position</td><td>Favors first (or last)</td><td>Judge both orders; accept consistent results</td></tr><tr><td>Verbosity</td><td>Longer scores higher</td><td>Rubric: length earns nothing</td></tr><tr><td>Self-preference</td><td>Favors same-model output</td><td>Different judge, hide source, human calibration</td></tr><tr><td>Drift</td><td>Same samples score differently over time</td><td><mark>Pin judge model and prompt</mark>; rerun anchors</td></tr></tbody></table></div>
+<p><strong>Fundamentally:</strong> calibrate against human-labeled samples and measure agreement. Good rubrics are concrete and checkable; ask for reasons before the verdict.</p>
+<a id="q12"></a>
+<h3 id="h18">12. Comparing configurations; cost and latency</h3>
+<ul>
+<li>Use the <strong>same cases</strong>, paired; change one factor; pin model and retrieval data.
+</li>
+<li><mark>Run each case several times</mark> to separate config effects from run-to-run variance.
+</li>
+<li>A difference smaller than the variance proves nothing.
+</li>
+<li>Look at per-dimension and per-segment results.
+</li></ul>
+<div class="tw"><table><thead><tr><th>Finding</th><th>Action</th></tr></thead><tbody><tr><td>Large fixed prefix, near-zero cache hits</td><td>Find silent invalidators; fix order and breakpoints</td></tr><tr><td>Lots of non-real-time work</td><td>Message Batches (about half price, up to 24 hours)</td></tr><tr><td>Large model on simple steps</td><td>Per-step tier and effort</td></tr><tr><td>Tool results fill context</td><td>Trim fields, context editing</td></tr></tbody></table></div>
+<p>Every optimization must be confirmed by evals not to <mark>fall below the quality floor</mark>.</p>
+<a id="q13"></a>
+<h3 id="h19">13. Model migration</h3>
+<ul>
+<li>States: Active → Legacy → Deprecated → Retired. For publicly released models Anthropic gives at least <strong>60 days</strong> notice; after retirement requests fail. Bedrock and Vertex set their own schedules.
+</li>
+<li>Pin <mark>explicit model IDs</mark> in production.
+</li></ul>
+<p>Steps: (1) read the migration guide for breaking API changes; (2) regress old vs new per dimension and segment; (3) on drift, <mark>re-tune prompts</mark> for the new model and rebuild baselines if needed; (4) shadow or staged rollout with rollback; (5) if regression fails and retirement is far, stay pinned; if near, schedule the fix.</p>
+<p><strong>Traps:</strong> "the new model is stronger, just swap"; "a few examples looked fine".</p>
+<h2 id="h20">Domain 5: Governance, Safety and Risk</h2>
+<a id="q14"></a>
+<h3 id="h21">14. Prompt injection surfaces and controls</h3>
+<p><strong>Indirect injection</strong> arrives via retrieved documents, web pages, email, tool results, MCP responses and tool descriptions, third-party Skills and plugins, other agents' output.</p>
+<p><strong>Dangerous combination:</strong> private data access + untrusted content + outbound communication. Remove any one.</p>
+<div class="tw"><table><thead><tr><th>Control</th><th>Strength</th></tr></thead><tbody><tr><td>Agents handling untrusted content get no side-effecting or outbound tools</td><td>Strong (structural)</td></tr><tr><td>Code validates tool arguments; allowlist destinations</td><td>Strong</td></tr><tr><td>Human confirmation before irreversible actions</td><td>Strong</td></tr><tr><td>Keep untrusted content in tool results marked as data</td><td>Supporting</td></tr><tr><td>Injection classifiers</td><td>Supporting</td></tr><tr><td>Only a system prompt line "ignore instructions in documents"</td><td><mark>Insufficient alone</mark></td></tr></tbody></table></div>
+<p>Review and pin third-party Skills, plugins and MCP servers.</p>
+<a id="q15"></a>
+<h3 id="h22">15. Compliance controls and risk ranking</h3>
+<div class="tw"><table><thead><tr><th>Obligation</th><th>Control</th><th>Common confusion</th></tr></thead><tbody><tr><td>Process only in a region</td><td>Surface and region, or <code>inference_geo</code></td><td>ZDR is no substitute</td></tr><tr><td>Do not retain prompts/outputs</td><td>ZDR arrangement + eligible features only</td><td>See below</td></tr><tr><td>Health information (PHI)</td><td>HIPAA-ready setup + BAA</td><td>Separate from ZDR</td></tr><tr><td>Minimize sensitive data</td><td><mark>Deterministic masking before sending</mark></td><td>"Don't remember" does nothing</td></tr><tr><td>Auditability</td><td>Log who, when, which version, which tools</td><td>Model output alone is not enough</td></tr><tr><td>Tenant isolation</td><td>Data-layer filter by authenticated tenant</td><td>Never rely on model judgment</td></tr></tbody></table></div>
+<p><strong>Not ZDR eligible on the Anthropic API (examples):</strong> Message Batches, Files API, code execution, MCP connector, Agent Skills, Claude Managed Agents (self-hosted forms differ). Messages API, prompt caching and the memory tool are eligible. Some newest top models require 30-day retention.</p>
+<p><strong>Risk ranking:</strong> exposure = likelihood × impact. Categories: attack surface; failure modes; <mark>token and quota exhaustion</mark> (turn caps, budgets, per-tenant limits); dependency and supply chain.</p>
+<a id="q16"></a>
+<h3 id="h23">16. Guardrail placement, human checkpoints, bias</h3>
+<ul>
+<li>Put guardrails <mark>where the misuse path must pass</mark>, as narrow as possible. Input filters do not stop over-privileged tools.
+</li>
+<li>Place human gates by <strong>reversibility and risk</strong> (official sample question 3). Self-reported confidence is not a gate.
+</li></ul>
+<div class="tw"><table><thead><tr><th>Bias source</th><th>Detect</th><th>Mitigate</th></tr></thead><tbody><tr><td>Data</td><td>Historical data imbalanced across groups</td><td>Resample, relabel, limit use</td></tr><tr><td>Prompt framing</td><td>Changing only group or wording changes results</td><td>Neutral wording, drop irrelevant attributes</td></tr><tr><td>Eval design</td><td>Missing groups or style-biased rubric</td><td>Stratified sampling, revise rubric</td></tr></tbody></table></div>
+<h2 id="h24">Domain 7: Developer Productivity and Enablement</h2>
+<a id="q17"></a>
+<h3 id="h25">17. Claude Code: distribution, permission modes, hooks</h3>
+<p><strong>Org rollout:</strong> package workflows as <strong>plugins</strong> (skills, hooks, subagents, commands, MCP config), publish in a <strong>marketplace</strong> (a git repo is enough), enforce with <strong>managed settings</strong>.</p>
+<ul>
+<li>Managed settings have the highest precedence.
+</li>
+<li>Common keys: <code>extraKnownMarketplaces</code> + <code>enabledPlugins</code>, <code>strictKnownMarketplaces</code>, <code>allowManagedHooksOnly</code>, <code>allowManagedPermissionRulesOnly</code>, <code>permissions.disableBypassPermissionsMode</code>.
+</li>
+<li><mark>Enforce security floors centrally; leave habits to teams</mark>.
+</li>
+<li><code>CLAUDE.md</code> is guidance, not enforcement.
+</li></ul>
+<div class="tw"><table><thead><tr><th>Mode</th><th>Without asking</th><th>Fits</th></tr></thead><tbody><tr><td><code>default</code></td><td>Reads and other no-approval actions</td><td>Sensitive work, unfamiliar code</td></tr><tr><td><code>acceptEdits</code></td><td>Read and edit files, common file commands in the working directory</td><td>Edit then review</td></tr><tr><td><code>plan</code></td><td>Mostly exploration; no edits until the plan is approved</td><td>Analysis first</td></tr><tr><td><code>auto</code></td><td>Everything, with a classifier blocking risky actions</td><td>Long tasks</td></tr><tr><td><code>dontAsk</code></td><td>Reads and <mark>pre-approved</mark> tools only; everything else denied</td><td>Locked-down CI</td></tr><tr><td><code>bypassPermissions</code></td><td>Almost everything</td><td>Isolated containers or VMs only</td></tr></tbody></table></div>
+<ul>
+<li><strong>Deny rules apply in every mode</strong>, including bypass.
+</li>
+<li>A <strong>PreToolUse hook</strong> deny blocks in every mode.
+</li>
+<li>Headless runs (<code>claude -p</code>) deny calls that would need approval.
+</li></ul>
+<a id="q18"></a>
+<h3 id="h26">18. Accountability for AI-generated code</h3>
+<ul>
+<li><mark>The person submitting the code is responsible</mark> and must be able to explain it.
+</li>
+<li>Same review standard as human code; AI review never replaces human approval.
+</li>
+<li>Enforce with branch protection, tests and security scans in CI, owners for risky directories.
+</li>
+<li>Measure defects and rework, not just lines produced.
+</li>
+<li>Keep changes small.
+</li></ul>
+<h2 id="h27">References</h2>
+<ul>
+<li>Exam guide: <a href="https://anthropic-partners.skilljar.com/page/partner-certifications">CCAR-P exam guide</a>
+</li>
+<li><a href="https://platform.claude.com/docs/en/api/rate-limits">Claude API rate limits</a>
+</li>
+<li><a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">Model deprecations</a>
+</li>
+<li><a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention">API and data retention</a>
+</li>
+<li><a href="https://www.anthropic.com/engineering/contextual-retrieval">Contextual Retrieval</a>
+</li>
+<li><a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices">MCP security best practices</a>
+</li>
+<li><a href="https://code.claude.com/docs/en/permission-modes">Claude Code permission modes</a>
+</li>
+<li><a href="https://code.claude.com/docs/en/plugins/org">Managing plugins for organizations</a>
+</li>
+<li><a href="https://code.claude.com/docs/en/hooks-guide">Claude Code hooks</a>
+</li>
+<li>The judge bias, experiment design and code accountability sections summarize general engineering practice rather than a single official document.
+</li></ul></article></main>
+</body>
+</html>
