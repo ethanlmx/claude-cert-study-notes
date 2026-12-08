@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCAR-F cram sheet</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--text:#1f2328;--muted:#6b6f76;--line:#e3e1db;--accent:#b4532a;--red:#c62828;--btn:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#16171a;--card:#1f2125;--text:#e7e7e4;--muted:#9a9ea6;--line:#34373d;--accent:#e58a5f;--red:#ff8a80;--btn:#272a2f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;line-height:1.85}
+a{color:var(--accent)}
+main{max-width:880px;margin:0 auto;padding:18px 16px 90px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px}
+.top a{text-decoration:none;border:1px solid var(--line);background:var(--btn);border-radius:6px;padding:1px 8px}
+h1{font-size:23px;margin:16px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 22px 14px;margin:16px 0}
+h2{font-size:18px;margin:14px 0 4px;color:var(--accent)}
+h2 small{font-weight:400;color:var(--muted);font-size:13px}
+ol{margin:6px 0;padding-left:1.6em}
+li{margin:6px 0}
+b.r{color:var(--red)}
+code{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.92em}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.tw{overflow-x:auto}
+.note{color:var(--muted);font-size:13.5px}
+.hot{border:2px solid var(--accent)}
+section h3{font-size:16px;margin:14px 0 2px}
+.say{background:var(--bg);border-left:3px solid var(--accent);padding:6px 12px;margin:8px 0;border-radius:4px}
+.hot h2{font-size:19px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--accent);color:var(--accent);border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:middle}
+td b.r,th b.r{color:var(--red)}
+.two{columns:1}
+h3 small{font-weight:400;color:var(--muted);font-size:12.5px}
+
+section{scroll-margin-top:96px}</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="../index.html">🏠 Home</a><a href="#a">Exam</a><a href="#b">Top 10</a><a href="#c">Key words</a><a href="#d">5 domains</a><a href="#h">Easy to confuse</a><a href="#i">Usually wrong</a><a href="#j">Clue → answer</a><a href="#k">Appendix concepts</a><a href="#e">12 samples</a><a href="#g">Last day</a></div>
+
+<h1>CCAR-F cram sheet</h1>
+<p class="sub">Very short on time: read only "Top 10", "Key words" and "Easy to confuse". More time: add the domains and "Clue → answer". "Appendix concepts" explains the technologies listed in the exam guide appendix; look things up there. Red text marks what is most likely to be tested.</p>
+
+<section id="a">
+<h2>The exam in a few lines</h2>
+<ol>
+<li>60 questions, 120 minutes, pass mark 720 / 1000 (roughly 70% correct). Single and multiple choice; each question says how many to pick.</li>
+<li>Questions come as "one scenario + several questions". <b class="r">4 scenarios are drawn at random from 6</b>.</li>
+<li>It does not test memorising. It tests <b class="r">which approach fits best</b>; often 2 of the 4 options look right.</li>
+<li>Domain weights: Agentic Architecture 27%, Claude Code 20%, Prompting and Structured Output 20%, Tools and MCP 18%, Context and Reliability 15%.</li>
+</ol>
+<h3>The 6 possible scenarios</h3>
+<div class="tw"><table>
+<tr><th>Scenario</th><th>In one line</th><th>Main domains</th></tr>
+<tr><td>1 Customer support resolution agent</td><td>Returns and billing disputes; tools get_customer, lookup_order, process_refund, escalate_to_human; target 80%+ first-contact resolution and knowing when to escalate</td><td>1, 2, 5</td></tr>
+<tr><td>2 Code generation with Claude Code</td><td>Team uses it to generate, refactor and debug; custom commands, CLAUDE.md, plan mode or direct execution</td><td>3, 5</td></tr>
+<tr><td>3 Multi-agent research system</td><td>Coordinator delegates to subagents: search, analyse, synthesise, write a cited report</td><td>1, 2, 5</td></tr>
+<tr><td>4 Developer productivity tools</td><td>Agent helps engineers explore unfamiliar code; Read/Write/Bash/Grep/Glob + MCP</td><td>2, 3, 1</td></tr>
+<tr><td>5 Claude Code in CI</td><td>Automated code review, test generation, PR feedback; keep false positives low</td><td>3, 4</td></tr>
+<tr><td>6 Structured data extraction</td><td>Extract from messy documents, validate with JSON schema, handle edge cases</td><td>4, 5</td></tr>
+</table></div>
+</section>
+
+<section id="b" class="hot">
+<h2>⭐ Top 10 (learn these first)</h2>
+<ol>
+<li><b class="r">What must happen 100% of the time goes into code (hook / precondition), not just into a prompt.</b><br>A locked door with a badge reader beats a sign saying "please badge in". A prompt raises the odds; it guarantees nothing.</li>
+<li><b class="r">Fix the simplest thing closest to the root cause first.</b><br>Claude keeps choosing the wrong tool? Write clearer tool descriptions. No new model, no new system, no classifier yet.</li>
+<li><b class="r">"Switch to a bigger model" is almost never the answer.</b></li>
+<li><b class="r">Do not trust Claude saying "I am 8 out of 10 sure".</b> Self-reported confidence and customer mood are not good reasons to escalate or not.</li>
+<li><b class="r">A subagent is a newcomer who knows nothing about what happened before.</b> Put everything it needs into its task. Subagents do not share memory.</li>
+<li><b class="r">If the source may not contain a piece of information, let the field be null.</b> Otherwise the model invents something to fill the form.</li>
+<li><b class="r">Someone is waiting → synchronous call. Not urgent, runs overnight → batch (50% cheaper, up to 24 hours).</b></li>
+<li><b class="r">A fresh Claude reviews better than the one that wrote the work.</b> The writer carries its own reasoning and misses its own mistakes.</li>
+<li><b class="r">Summaries squash numbers.</b> Pull out amounts, dates and order numbers and send them with every request.</li>
+<li><b class="r">Two options both look right? Go back to the conditions in the question</b> (Is someone waiting? Do errors cost money? Is it one team?). Pick the smallest change that solves the problem.</li>
+</ol>
+</section>
+
+<section id="c" class="hot">
+<h2>📚 Key words in plain English</h2>
+
+<h3>① Basics</h3>
+<ol>
+<li><b>Claude API</b>: you ask, Claude answers. It does not remember earlier turns; you send the history every time.</li>
+<li><b>Prompt / system prompt</b>: what you write to Claude. The system prompt sets the scene. It can guide, not guarantee.</li>
+<li><b>Tool</b>: Claude cannot look up an order or refund by itself. It can only ask; <b class="r">your program actually does it</b> and returns the result.</li>
+<li><b>stop_reason</b>: why Claude stopped. <code>tool_use</code> = I need a tool, I am not finished. <code>end_turn</code> = I am done.</li>
+<li><b>Token</b>: the unit of text Claude reads and writes. More context means more cost, more delay and more chance of missing things.</li>
+<li><b>Context window</b>: everything Claude can see at once. Long ones cause problems (see "lost in the middle").</li>
+</ol>
+
+<h3>② Agents</h3>
+<ol>
+<li><b>Agent</b>: Claude working step by step: think → use a tool → read the result → think again, until done. This cycle is the <b>agentic loop</b>.</li>
+<li><b>Coordinator / subagent</b>: the coordinator is the team lead who splits work and collects results. A subagent is a helper with its <b class="r">own separate context</b>; it knows only what you hand it.</li>
+<li><b>Hub-and-spoke</b>: subagents talk only to the coordinator, never to each other. Easier to observe and to handle errors.</li>
+<li><b>Task tool</b>: how the coordinator spawns subagents. Its <code>allowedTools</code> must include <code>"Task"</code>.</li>
+<li><b>Hook</b>: a guard at the door: when the condition is met it always blocks or rewrites. <b>PostToolUse</b> runs after a tool returns and before Claude sees the result.</li>
+<li><b>--resume / fork_session</b>: <code>--resume name</code> continues an earlier session; <code>fork_session</code> splits two branches from the same starting point.</li>
+</ol>
+
+<h3>③ Tools and MCP</h3>
+<ol>
+<li><b>MCP</b>: a standard way to plug outside tools and data into Claude, like a universal socket.</li>
+<li><b>.mcp.json</b>: MCP config <b class="r">inside the project</b>, shared by the team. Use environment variables (<code>${GITHUB_TOKEN}</code>) and never commit secrets. <b>~/.claude.json</b> is personal.</li>
+<li><b>MCP resources</b>: a catalogue of what content exists (document list, database schema), so Claude does not have to probe blindly.</li>
+<li><b>isError</b>: the MCP flag for "this tool call failed". Include the error category and whether it can be retried.</li>
+<li><b>tool_choice</b>: <code>auto</code> = may or may not use a tool; <code>any</code> = must use some tool; <b>forced</b> = must use the named one.</li>
+<li><b>Built-in tools</b>: <b>Grep</b> searches file contents; <b>Glob</b> searches file names; Read reads a file; Write writes a whole file; Edit changes a small part (the text must be unique); Bash runs commands.</li>
+</ol>
+
+<h3>④ Claude Code</h3>
+<ol>
+<li><b>Claude Code</b>: Claude in your terminal; reads code, edits code, runs commands.</li>
+<li><b>CLAUDE.md</b>: standing rules for Claude Code, at three levels: user (<code>~/.claude/CLAUDE.md</code>, only you), project (travels with the code, whole team), directory (one subfolder).</li>
+<li><b>.claude/rules/</b>: rules split into topic files; a <code>paths</code> entry at the top makes a rule <b class="r">load only when matching files are touched</b>.</li>
+<li><b>Slash commands</b>: <code>.claude/commands/</code> (shared) or <code>~/.claude/commands/</code> (personal).</li>
+<li><b>Skill</b>: a <code>SKILL.md</code> under <code>.claude/skills/</code>, a procedure called only when needed. <code>context: fork</code> runs it in isolation; <code>allowed-tools</code> limits its tools.</li>
+<li><b>Plan mode</b>: look and plan first, change nothing. For big changes; do small ones directly.</li>
+<li><b>-p</b> (<code>--print</code>): non-interactive mode for pipelines; it never stops to wait for a person.</li>
+</ol>
+
+<h3>⑤ Prompting and output</h3>
+<ol>
+<li><b>Few-shot</b>: show 2 to 4 "input → ideal output" examples. The most effective fix when detailed instructions still give uneven results.</li>
+<li><b>JSON schema</b>: the form template for output. With tool use it guarantees the <b class="r">format</b>, not the <b class="r">content</b> (line items may not add up).</li>
+<li><b>False positive / precision</b>: reporting things that are not problems. Too many and developers stop trusting the tool.</li>
+<li><b>Message Batches API</b>: 50% cheaper, up to 24 hours, no speed promise; <code>custom_id</code> matches requests to results.</li>
+</ol>
+
+<h3>⑥ Context and reliability</h3>
+<ol>
+<li><b>Lost in the middle</b>: in long input, the start and end are remembered best. Put important things first.</li>
+<li><b>Scratchpad file</b>: the agent writes key findings to a file and rereads it later.</li>
+<li><b>/compact</b>: compress a long conversation to free space.</li>
+<li><b>Escalation</b>: hand over to a human, with a handoff summary, because they cannot see the chat.</li>
+</ol>
+</section>
+
+<section id="d">
+<h2>The 5 domains, task by task</h2>
+
+<h3>Domain 1 · Agentic Architecture &amp; Orchestration (27%, heaviest)</h3>
+<ol>
+<li><b>1.1 Agentic loop:</b> send → check stop_reason → on <code>tool_use</code> run the tool, add the result, continue; on <code>end_turn</code> stop. <b class="r">Do not</b> parse Claude's words to decide it is finished, <b class="r">do not</b> use "max N turns" as the main stop, <b class="r">do not</b> treat the presence of text as completion.</li>
+<li><b>1.2 Coordinator and subagents:</b> the coordinator splits, delegates and combines, choosing subagents by how hard the query is. Report missing topics? Check whether the coordinator <b class="r">split the task too narrowly</b>. If coverage is thin, delegate again for the gaps.</li>
+<li><b>1.3 Spawning subagents:</b> they <b class="r">do not inherit</b> the coordinator's conversation, so <b class="r">write the findings into their prompt</b>, with sources. For parallel work, issue <b class="r">several Task calls in one response</b>. Give goals and quality bars, not a rigid script.</li>
+<li><b>1.4 Enforced order and handoff:</b> "verify before refunding" needs a <b class="r">programmatic precondition</b> (no verified customer ID, no process_refund). Split multi-part requests, investigate in parallel, answer once. Escalate with a structured summary (customer ID, root cause, amount, recommendation).</li>
+<li><b>1.5 Hooks:</b> PostToolUse normalises mixed data formats. An interception hook checks before the call goes out, e.g. refunds over $500 are blocked and escalated. For guaranteed compliance choose a hook, not a prompt.</li>
+<li><b>1.6 Decomposition:</b> predictable steps → <b>prompt chaining</b>; open-ended work → <b>dynamic decomposition</b> that adapts to findings. Split a big review into per-file passes plus a cross-file pass.</li>
+<li><b>1.7 Sessions:</b> <code>--resume name</code> to continue; <code>fork_session</code> to compare two approaches. After code changes, tell it which files changed. If old tool results are stale, <b class="r">start fresh with a summary</b>.</li>
+</ol>
+
+<h3>Domain 2 · Tool Design &amp; MCP (18%)</h3>
+<ol>
+<li><b>2.1 Tool descriptions:</b> Claude <b class="r">chooses tools by their descriptions</b>. Short or overlapping ones cause wrong choices. State input formats, examples, limits and when to use this rather than that. Rename or split overlapping tools. Keywords in the system prompt can also pull the choice off course.</li>
+<li><b>2.2 Error responses:</b> never just "failed". Give the <b>category</b> (transient / validation / permission / business rule), <b>whether to retry</b>, and a readable message. Business rule refusal = not retryable, plus wording for the customer.</li>
+<li><b>2.2 Empty result vs access failure:</b> "searched, found nothing" and "could not search (timeout)" are different. A subagent retries transient errors itself, and reports upward only what it cannot fix, with what it tried and any partial results.</li>
+<li><b>2.3 Not too many tools:</b> <b class="r">4 to 5</b> per agent beats 18. Give a synthesis agent a narrow <code>verify_fact</code> and route complex cases through the coordinator. Replace generic tools (fetch_url) with constrained ones (load_document).</li>
+<li><b>2.3 tool_choice:</b> <code>auto</code> may skip tools; <code>any</code> forces a tool; a forced choice (<code>{"type":"tool","name":"…"}</code>) makes that one run first.</li>
+<li><b>2.4 MCP setup:</b> team → project <code>.mcp.json</code>; personal → <code>~/.claude.json</code>; both are available at once. Secrets via environment variables. Describe MCP tools richly or Claude prefers built-in Grep. Use existing community servers for common services; build your own only for team-specific workflows.</li>
+<li><b>2.5 Built-in tools:</b> content → <b>Grep</b>; file names → <b>Glob</b>; Edit cannot find a unique anchor → <b>Read</b> then <b>Write</b>. In unfamiliar code, Grep for entry points and follow imports with Read instead of reading everything.</li>
+</ol>
+
+<h3>Domain 3 · Claude Code (20%)</h3>
+<ol>
+<li><b>3.1 CLAUDE.md:</b> user, project, directory. New teammate not getting the rules? Probably written at <b class="r">user level</b>. <code>@import</code> pulls in files; split big files into <code>.claude/rules/</code>; <code>/memory</code> shows what is loaded.</li>
+<li><b>3.2 Commands and skills:</b> team commands in project <code>.claude/commands/</code>. <code>context: fork</code> keeps long output out of the main chat; <code>allowed-tools</code> limits actions; <code>argument-hint</code> prompts for arguments. For a personal variant, make one under a <b>different name</b> in your own folder.</li>
+<li><b>3.2 Skill or CLAUDE.md:</b> skill = called when needed; CLAUDE.md = always loaded.</li>
+<li><b>3.3 Path rules:</b> <code>paths: ["**/*.test.tsx"]</code> loads only for matching files. Same kind of file <b class="r">scattered everywhere</b> → path rules, not subfolder CLAUDE.md.</li>
+<li><b>3.4 Plan mode:</b> large change, several approaches, many files (microservices split, 45-file migration) → <b class="r">plan first</b>. Small clear fix → just do it. Use an <b>Explore subagent</b> for noisy discovery.</li>
+<li><b>3.5 Iteration:</b> prose keeps being misread → give <b class="r">2 to 3 concrete input/output examples</b>. Write tests first and feed back failures. In unfamiliar areas let Claude <b>interview you</b>. Interacting problems → one message; independent ones → one at a time.</li>
+<li><b>3.6 CI:</b> <b class="r">always add <code>-p</code></b>. Machine-readable results: <code>--output-format json</code> + <code>--json-schema</code>. On re-review pass earlier findings and ask for only <b>new or unresolved</b> ones. Include existing tests when generating tests. Put testing rules in CLAUDE.md. <b class="r">An independent instance reviews better than the session that wrote the code.</b></li>
+</ol>
+
+<h3>Domain 4 · Prompt Engineering &amp; Structured Output (20%)</h3>
+<ol>
+<li><b>4.1 Fewer false positives:</b> give <b class="r">specific criteria</b>: what to report and what to skip. "Be conservative" <b class="r">does not work</b>. A very noisy category → <b>turn it off for now</b>, then improve it. Give a code example per severity level.</li>
+<li><b>4.2 Few-shot:</b> still uneven after detailed instructions → <b class="r">2 to 4 examples</b> covering ambiguous cases, saying why one choice and not another. Show the output format. Also reduces invented values in extraction.</li>
+<li><b>4.3 Guaranteed format:</b> <b class="r">tool use + JSON schema</b>. Unknown document type, several schemas → <code>tool_choice: "any"</code>. Metadata must come first → force that tool. <b class="r">Format is guaranteed, content is not.</b></li>
+<li><b>4.3 Schema design:</b> possibly missing info → nullable. Open categories → <code>"other"</code> + detail field; unclear cases → <code>"unclear"</code>. Mixed source formats → state the normalisation rules in the prompt.</li>
+<li><b>4.4 Validate and retry:</b> resend with the <b>document, the failed result and the specific error</b>. <b class="r">Format or structure errors → retry helps; information absent from the source → retry does not.</b> Add <code>detected_pattern</code> to study dismissals; extract <code>calculated_total</code> and <code>stated_total</code> and flag <code>conflict_detected</code>.</li>
+<li><b>4.5 Batches:</b> nightly and weekly jobs → batch; pre-merge checks → synchronous. Batch <b>cannot</b> do multi-turn tool calls inside one request. Resubmit only failures (by <code>custom_id</code>); chunk long documents; refine on a sample first. To meet a 30-hour limit with 24-hour batches, submit in 4-hour windows.</li>
+<li><b>4.6 Multi-pass review:</b> self-review has blind spots; an <b class="r">independent instance</b> catches more. Per-file passes plus a cross-file pass. Confidence per finding can route items to humans.</li>
+</ol>
+
+<h3>Domain 5 · Context Management &amp; Reliability (15%)</h3>
+<ol>
+<li><b>5.1 Keep key facts:</b> keep a <b class="r">"case facts" block</b> (amounts, dates, order numbers, status) outside the summary. <b>Trim</b> tool results to the fields you need. Put key findings <b>first</b> with section headers. Have subagents return dates and sources.</li>
+<li><b>5.2 When to escalate:</b> ① the customer <b class="r">explicitly asks for a human</b>, ② policy is <b class="r">silent or ambiguous</b>, ③ <b class="r">no progress</b>. Explicit request → <b class="r">escalate at once</b>. Frustrated but solvable → acknowledge and help; escalate if they insist. <b class="r">Mood</b> and <b class="r">self-rated confidence</b> are unreliable.</li>
+<li><b>5.2 Several matching customers:</b> do not guess; <b class="r">ask for another identifier</b>.</li>
+<li><b>5.3 Error propagation:</b> report failure type, what was tried, partial results and alternatives. <b class="r">Never silently swallow errors</b>, and <b class="r">never let one failed subtask kill the whole run</b>. Mark coverage gaps in the final report.</li>
+<li><b>5.4 Large codebases:</b> long sessions degrade into "typically..." answers. Use <b>subagents</b> for specific questions, a <b>scratchpad file</b>, phase summaries, exported state (manifest) for crash recovery, and <code>/compact</code>.</li>
+<li><b>5.5 Human review:</b> 97% overall can <b class="r">hide a bad document type or field</b>. Sample high-confidence items with <b>stratified random sampling</b>; <b>calibrate</b> field-level confidence on labelled data; send low-confidence or contradictory items to people first.</li>
+<li><b>5.6 Provenance:</b> keep <b class="r">which claim came from which source</b>. Two credible numbers differ → <b class="r">show both with sources</b>. Separate established from disputed. Keep publication dates. Format by content: tables for financials, prose for news, lists for technical findings.</li>
+</ol>
+</section>
+
+<section id="h">
+<h2>Easy to confuse</h2>
+<div class="tw"><table>
+<tr><th>Pair</th><th>How to tell</th></tr>
+<tr><td><b>Code enforcement vs prompt</b></td><td>Must be 100% (identity check, amount limit, compliance) → <b class="r">code / hook</b>. Style and tendencies → prompt.</td></tr>
+<tr><td><b>tool_choice values</b></td><td><code>auto</code> may skip tools; <code>any</code> must use one, its pick; <b>forced</b> must use that one.</td></tr>
+<tr><td><b>User level vs project level</b></td><td>CLAUDE.md, commands, skills, MCP: <b class="r">share with team → in the project</b>; only you → user folder.</td></tr>
+<tr><td><b>Synchronous vs batch</b></td><td>Someone waiting → synchronous. Overnight or weekly → batch (50% off, ≤24h).</td></tr>
+<tr><td><b>Grep vs Glob</b></td><td>What is inside files → Grep. What files are called → Glob.</td></tr>
+<tr><td><b>Plan mode vs direct</b></td><td>Big, many options, many files → plan. Small and clear → direct.</td></tr>
+<tr><td><b>Access failure vs empty result</b></td><td>Failure: consider retrying. Empty: it really is not there.</td></tr>
+<tr><td><b>Retry helps vs not</b></td><td>Format or structure error → yes. Not in the source → no.</td></tr>
+<tr><td><b>Format vs content</b></td><td>Schema guarantees format; sums and field placement need separate checks.</td></tr>
+<tr><td><b>CLAUDE.md vs skill</b></td><td>Always-on rules vs on-demand procedure.</td></tr>
+<tr><td><b>Subfolder CLAUDE.md vs path rules</b></td><td>One folder → folder file. Files scattered everywhere → <code>.claude/rules/</code> with paths.</td></tr>
+<tr><td><b>Escalation triggers</b></td><td>Explicit request / policy gap / no progress. <b>Not</b> anger or low self-confidence.</td></tr>
+<tr><td><b>Prompt chaining vs dynamic</b></td><td>Fixed predictable steps → chain. Open-ended → dynamic.</td></tr>
+<tr><td><b>--resume vs new session</b></td><td>Context still valid → resume. Results stale → new session with summary.</td></tr>
+</table></div>
+</section>
+
+<section id="i">
+<h2>Options like these are usually wrong</h2>
+<ol>
+<li>"Just strengthen the system prompt / add examples" for something that <b class="r">must happen 100%</b>.</li>
+<li>"Escalate when self-rated confidence or sentiment crosses a threshold".</li>
+<li>"Use a bigger model" or "add a classifier / routing layer" before simpler fixes.</li>
+<li>"Give every agent all tools" or "merge into one do-everything tool".</li>
+<li>"Subagents inherit the coordinator's full history".</li>
+<li>"Return a generic failure" or "treat the error as an empty success".</li>
+<li>"Decide the agent is done by an iteration cap or by whether it produced text".</li>
+<li>"Have the same session review the code it just wrote".</li>
+<li>"Use batch for pre-merge checks to save money".</li>
+<li>"Make the field required even if the source lacks it".</li>
+<li>"Summarise exact amounts and dates as 'a charge'".</li>
+<li>"The customer asked for a human; try to persuade them first".</li>
+</ol>
+</section>
+
+<section id="j">
+<h2>Clue in the question → think of</h2>
+<div class="tw"><table>
+<tr><th>Clue</th><th>Think of</th></tr>
+<tr><td>A step keeps being skipped / wrong order / money at stake</td><td>Programmatic precondition / hook</td></tr>
+<tr><td>Wrong tool chosen, descriptions are minimal</td><td>Expand tool descriptions</td></tr>
+<tr><td>Escalates too much or too little</td><td>Explicit criteria + examples</td></tr>
+<tr><td>Output format inconsistent</td><td>Few-shot; to guarantee: tool use + JSON schema</td></tr>
+<tr><td>Too many false positives</td><td>Specific criteria; disable the worst category</td></tr>
+<tr><td>Report misses topics though each subagent did well</td><td>Coordinator decomposed too narrowly</td></tr>
+<tr><td>Subagent timeout</td><td>Structured error: what failed, what was tried, partial results</td></tr>
+<tr><td>New teammate does not get the rules</td><td>Wrong level: move to project</td></tr>
+<tr><td>Shared command / MCP server</td><td><code>.claude/commands/</code>, <code>.mcp.json</code></td></tr>
+<tr><td>Similar files scattered around</td><td><code>.claude/rules/</code> + paths</td></tr>
+<tr><td>Large change / multi-file migration</td><td>Plan mode</td></tr>
+<tr><td>Claude Code hangs in the pipeline</td><td><code>-p</code></td></tr>
+<tr><td>Overnight and cheaper</td><td>Batches API (not for pre-merge)</td></tr>
+<tr><td>14-file review is inconsistent</td><td>Per-file passes + cross-file pass</td></tr>
+<tr><td>Numbers and dates lost in long chats</td><td>Case facts block</td></tr>
+<tr><td>Forgets earlier findings</td><td>Scratchpad, subagents, /compact</td></tr>
+<tr><td>Two credible sources disagree</td><td>Keep both with source and date</td></tr>
+<tr><td>High overall accuracy, one type is bad</td><td>Stratified sampling by type and field</td></tr>
+<tr><td>Information not in the source</td><td>Nullable field; retrying will not help</td></tr>
+<tr><td>Several customers match</td><td>Ask for another identifier</td></tr>
+</table></div>
+</section>
+
+<section id="k">
+<h2>🔧 Appendix concepts from the exam guide <small>(14 items; red = most likely tested)</small></h2>
+<p class="note">Read the one-line idea first, then the test points. Analogies are memory aids, not official wording.</p>
+
+<h3>1. Claude Agent SDK <small>a toolkit for building agents in code</small></h3>
+<ol>
+<li><b>Agent definition</b>: a job description: what it is, its system prompt, its allowed tools.</li>
+<li><b>Agentic loop</b>: send → read <code>stop_reason</code> → run the tool and send the result back → until done.</li>
+<li><b>stop_reason handling</b>: <code>tool_use</code> = continue; <code>end_turn</code> = stop. <b class="r">Do not judge completion by whether there is text or by an iteration cap.</b></li>
+<li><b>Hooks</b>: run <b class="r">every time</b> at a set point, without relying on Claude to remember.
+  <br>· <b>PostToolUse</b>: after the tool returns, before Claude sees it (e.g. unify date formats).
+  <br>· <b>Tool call interception</b>: check before the tool runs and block what breaks policy (e.g. refund over the limit).</li>
+<li><b>Task tool for subagents</b>: <b class="r">the coordinator's <code>allowedTools</code> must include <code>"Task"</code></b>.</li>
+<li><b>allowedTools</b>: the whitelist; anything not listed cannot be used.</li>
+</ol>
+
+<h3>2. MCP <small>the universal socket for tools and data</small></h3>
+<ol>
+<li><b>MCP server</b>: a program that offers tools and data (GitHub, a database).</li>
+<li><b>Tools</b> <b>do</b> things: look up an order, create a ticket, refund.</li>
+<li><b>Resources</b> are for <b>reading</b>: document lists, database schemas. <b class="r">Resources are the catalogue, tools are the actions.</b></li>
+<li><b>isError</b>: marks a failed call; add a <b class="r">clear error message</b> (what, and whether to retry).</li>
+<li><b>Tool descriptions</b>: how Claude picks a tool. <b class="r">Vague descriptions cause wrong picks</b>; fix them before anything else.</li>
+<li><b>Tool allocation</b>: give each agent only what it uses.</li>
+<li><b>.mcp.json</b>: shared project config; personal servers go in <code>~/.claude.json</code>.</li>
+<li><b>Environment variable expansion</b>: write <code>${GITHUB_TOKEN}</code>; <b class="r">never put real secrets in committed files</b>.</li>
+</ol>
+
+<h3>3. Claude Code <small>Claude working in your terminal</small></h3>
+<ol>
+<li><b>CLAUDE.md hierarchy</b>: user, project, subfolder. <b class="r">New teammate missing rules = wrong level.</b></li>
+<li><b>.claude/rules/</b>: rules that apply by file path, set with <code>paths</code> in YAML frontmatter. <b class="r">Use for files scattered around.</b></li>
+<li><b>.claude/commands/</b>: custom slash commands; project = whole team, user folder = only you.</li>
+<li><b>.claude/skills/ and SKILL.md</b>: on-demand procedures. Frontmatter often tested:
+  <br>· <code>context: fork</code>: runs separately, so noisy work stays out of the main chat.
+  <br>· <code>allowed-tools</code>: limits tools.
+  <br>· <code>argument-hint</code>: shows what argument to give.</li>
+<li><b>Plan mode</b>: explore and propose without changing. <b class="r">For big changes, migrations, architecture decisions.</b></li>
+<li><b>Direct execution</b>: small, clear tasks.</li>
+<li><b>/memory</b>: shows and edits loaded memory files; check it first when rules seem ignored.</li>
+<li><b>/compact</b>: summarise a long conversation; protect important facts.</li>
+<li><b>--resume</b>: continue a session. <b class="r">Resume if context is still valid; otherwise start fresh with a summary.</b></li>
+<li><b>fork_session</b>: branch from one point and try both ways.</li>
+<li><b>Explore subagent</b>: read-only helper that returns only conclusions.</li>
+</ol>
+
+<h3>4. Claude Code CLI <small>for scripts and pipelines</small></h3>
+<ol>
+<li><b>-p / --print</b>: answer and exit, <b class="r">never waits for input</b>. Missing in CI = the job hangs.</li>
+<li><b>--output-format json</b>: machine-readable output.</li>
+<li><b>--json-schema</b>: require a specific shape.</li>
+</ol>
+
+<h3>5. Claude API <small>your program talking to Claude directly</small></h3>
+<ol>
+<li><b>tool_use with JSON schema</b>: <b class="r">to guarantee format, use this, not just "please output JSON".</b></li>
+<li><b>tool_choice</b>: <code>"auto"</code> may reply with text only; <code>"any"</code> must use a tool; forced must use the named one.</li>
+<li><b>stop_reason</b>: <code>tool_use</code> = not finished; <code>end_turn</code> = finished.</li>
+<li><b>max_tokens</b>: length cap; hitting it <b>truncates</b> the answer.</li>
+<li><b>System prompt</b>: guides but <b class="r">does not guarantee</b>.</li>
+</ol>
+
+<h3>6. Message Batches API <small>wholesale: cheaper but you wait</small></h3>
+<ol>
+<li><b class="r">50% cheaper</b>, <b class="r">up to 24 hours</b>, no speed promise.</li>
+<li><b>custom_id</b>: match results to requests and redo only failures.</li>
+<li><b>Polling</b>: check now and then until it is finished.</li>
+<li><b class="r">No multi-turn tool calling within one request.</b></li>
+<li><b>Waiting → synchronous; overnight → batch; pre-merge → not batch.</b></li>
+</ol>
+
+<h3>7. JSON Schema <small>rules for the form</small></h3>
+<ol>
+<li><b>Required vs optional</b> fields.</li>
+<li><b>Enum</b>: only the listed values.</li>
+<li><b>Nullable</b>: <b class="r">let it be empty</b> when the source may lack it.</li>
+<li><b>"other" + detail string</b>: a place for cases you did not foresee.</li>
+<li><b>Strict mode</b>: format is correct. <b class="r">Content correctness still needs checking.</b></li>
+</ol>
+
+<h3>8. Pydantic <small>the Python inspector</small></h3>
+<ol>
+<li><b>Schema validation</b>: missing fields, wrong types.</li>
+<li><b>Semantic errors</b>: right shape, wrong meaning (items do not add up).</li>
+<li><b>Validate-retry loop</b>: report the exact error and ask for a fix. <b class="r">Useless if the information is not in the source.</b></li>
+</ol>
+
+<h3>9. Built-in tools <small>the six tools that come with Claude Code</small></h3>
+<ol>
+<li><b>Read</b>: read a file.</li>
+<li><b>Write</b>: write a whole file (create or overwrite).</li>
+<li><b>Edit</b>: change one spot by finding that text and replacing it; safer than rewriting everything for small changes.</li>
+<li><b>Bash</b>: run commands (tests, installing packages).</li>
+<li><b>Grep</b>: search file <b>contents</b> (who calls this function?).</li>
+<li><b>Glob</b>: search <b>names and paths</b> (all <code>*.test.ts</code> files).</li>
+<li><b class="r">Find by name → Glob; by content → Grep; small change → Edit; new whole file → Write.</b></li>
+</ol>
+
+<h3>10. Few-shot <small>show worked examples first</small></h3>
+<ol>
+<li>Put "input → ideal output" examples in the prompt.</li>
+<li>Target <b>ambiguous cases</b>, not obvious ones.</li>
+<li><b>Show the format</b> so output stays consistent.</li>
+<li>Good examples <b>generalise</b> to new patterns.</li>
+<li>They also <b>reduce false positives</b> by showing what is not a problem.</li>
+</ol>
+
+<h3>11. Prompt chaining <small>fixed steps, one after another</small></h3>
+<ol>
+<li>Each step does one thing; its output feeds the next.</li>
+<li>Example: 14-file review → per file first, then cross-file.</li>
+<li><b class="r">Fixed and predictable → chain; open-ended → dynamic decomposition.</b></li>
+</ol>
+
+<h3>12. Context window management <small>what Claude can see is limited</small></h3>
+<ol>
+<li><b>Token budget</b>: more content costs more, is slower and gets missed.</li>
+<li><b>Progressive summarisation</b>: risk that <b class="r">exact numbers and dates blur</b>; keep them separately.</li>
+<li><b>Lost in the middle</b>: put important content at the start or end.</li>
+<li><b>Context extraction</b>: keep only the fields you need.</li>
+<li><b>Scratchpad</b>: notes in an external file.</li>
+</ol>
+
+<h3>13. Session management</h3>
+<ol>
+<li><b>Resume</b>: continue an earlier session.</li>
+<li><b>fork_session</b>: new branch from the same point.</li>
+<li><b>Named sessions</b>: come back by name.</li>
+<li><b>Context isolation</b>: sessions cannot see each other; pass information by summary or file.</li>
+</ol>
+
+<h3>14. Confidence scoring <small>deciding what a human should check</small></h3>
+<ol>
+<li><b>Field-level confidence</b>: score each field, not only the document.</li>
+<li><b>Calibrate on labelled data</b>: when it says 90%, is it right about 90% of the time? <b class="r">Uncalibrated self-confidence cannot be trusted.</b></li>
+<li><b>Stratified sampling</b>: check by document type and field, because <b class="r">a high average can hide a bad segment</b>.</li>
+</ol>
+</section>
+
+<section id="e">
+<h2>Official 12 sample questions: one-line answers</h2>
+<ol>
+<li>Identity check keeps being skipped → enforce "no verification, no next step" in code. <span class="note">(Prompts and examples are probabilistic; a routing classifier controls which tools are available, not their order.)</span></li>
+<li>Wrong tool chosen → improve tool descriptions. <span class="note">(Examples cost tokens and miss the cause; a routing layer is over-engineering; merging tools is not a first step.)</span></li>
+<li>Escalates the wrong cases (55% first-contact resolution) → explicit criteria with examples. <span class="note">(Self-confidence is poorly calibrated; a trained classifier is too heavy; sentiment is not complexity.)</span></li>
+<li>Team command → project <code>.claude/commands/</code>. <span class="note">(~/.claude is personal; CLAUDE.md is not a command; that config.json mechanism does not exist.)</span></li>
+<li>Big restructure into microservices → plan mode.</li>
+<li>One convention for test files scattered everywhere → <code>.claude/rules/</code> with glob patterns.</li>
+<li>Every subagent succeeded but the report misses areas → the coordinator split too narrowly.</li>
+<li>Search subagent times out → send the coordinator structured error context.</li>
+<li>Synthesis agent often needs small fact checks → give it a narrow verification tool.</li>
+<li>Claude Code hangs in the pipeline → add <code>-p</code>.</li>
+<li>Saving money with batch → fine for overnight reports, not for pre-merge checks.</li>
+<li>14-file review is inconsistent → per-file passes, then an integration pass.</li>
+</ol>
+</section>
+
+<section id="g">
+<h2>The day before</h2>
+<ol>
+<li>Read "Top 10" twice and "Easy to confuse" once.</li>
+<li>Go over the 12 one-line sample answers.</li>
+<li>Two options look right: <b class="r">find the conditions in the question</b> and pick the smallest change that solves it.</li>
+<li>Eliminate the "usually wrong" patterns first.</li>
+<li>For multiple choice, check how many to pick.</li>
+<li>Stuck? Mark it and move on; about 2 minutes per question.</li>
+</ol>
+</section>
+</main>
+</body>
+</html>

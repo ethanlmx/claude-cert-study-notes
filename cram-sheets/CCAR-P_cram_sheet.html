@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCAR-P cram sheet</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--text:#1f2328;--muted:#6b6f76;--line:#e3e1db;--accent:#b4532a;--red:#c62828;--btn:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#16171a;--card:#1f2125;--text:#e7e7e4;--muted:#9a9ea6;--line:#34373d;--accent:#e58a5f;--red:#ff8a80;--btn:#272a2f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;line-height:1.85}
+a{color:var(--accent)}
+main{max-width:880px;margin:0 auto;padding:18px 16px 90px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px}
+.top a{text-decoration:none;border:1px solid var(--line);background:var(--btn);border-radius:6px;padding:1px 8px}
+h1{font-size:23px;margin:16px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 22px 14px;margin:16px 0}
+h2{font-size:18px;margin:14px 0 4px;color:var(--accent)}
+h2 small{font-weight:400;color:var(--muted);font-size:13px}
+ol{margin:6px 0;padding-left:1.6em}
+li{margin:6px 0}
+b.r{color:var(--red)}
+code{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.92em}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.tw{overflow-x:auto}
+.note{color:var(--muted);font-size:13.5px}
+.hot{border:2px solid var(--accent)}
+section h3{font-size:16px;margin:14px 0 2px}
+.say{background:var(--bg);border-left:3px solid var(--accent);padding:6px 12px;margin:8px 0;border-radius:4px}
+.hot h2{font-size:19px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--accent);color:var(--accent);border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:middle}
+h3 small{font-weight:400;color:var(--muted);font-size:12.5px}
+
+section{scroll-margin-top:96px}</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="../index.html">🏠 Home</a><a href="#a">Exam</a><a href="#b">Top 10</a><a href="#c">Key words</a><a href="#d">7 domains</a><a href="#h">Easy to confuse</a><a href="#i">Usually wrong</a><a href="#j">Clue → answer</a><a href="#e">3 samples</a><a href="#g">Last day</a></div>
+
+<h1>CCAR-P cram sheet</h1>
+<p class="sub">Written for the exam guide in force from 7 December 2026. Very short on time: read "Top 10", "Key words" and "Easy to confuse". This level assumes you already know the Foundations material.</p>
+
+<section id="a">
+<h2>The exam in a few lines</h2>
+<ol>
+<li>70 questions: 60 scored and 10 unscored. You are not told which, so answer all of them seriously.</li>
+<li>120 minutes, pass mark 720 / 1000. Under 2 minutes per question.</li>
+<li>You get a situation (requirements, logs, architecture diagram, config, eval results) and choose the best approach. <b class="r">It tests reasoning from the material</b>, not recall.</li>
+<li>Heaviest domain: <b class="r">Integration (21%)</b>; then Solution Design 18%, Evaluation 17%, Governance and Safety 16%, Models and Prompting 13%, Developer Productivity 8%, Communication 7%.</li>
+<li>Compared with the previous version: more questions, harder, and communication dropped to 7%.</li>
+<li>Foundations scope counts as assumed knowledge.</li>
+</ol>
+</section>
+
+<section id="b" class="hot">
+<h2>⭐ Top 10 (learn these first)</h2>
+<ol>
+<li><b class="r">Find the hardest constraint first</b> (data must not leave your cloud, budget or latency ceiling). Cross out options that break it.</li>
+<li><b class="r">A good answer names the trade-off.</b> "Everything is satisfied at no cost" is usually a trap.</li>
+<li><b class="r">What code can guarantee, do not leave to Claude's good behaviour.</b> Prevent double charges with an idempotency key, not "remember to check first".</li>
+<li><b class="r">Human approval goes before steps that cannot be undone.</b> Approving everything stalls work; approving nothing is dangerous.</li>
+<li><b class="r">Zero data retention is not data residency.</b> One is about keeping data, the other about where it is processed.</li>
+<li><b class="r">Outside content (web pages, documents, third-party tool output) is data, never instructions.</b> That is the defence against prompt injection.</li>
+<li><b class="r">Tools and credentials: only what is needed.</b></li>
+<li><b class="r">After a production incident, ask which evaluation dimension was missing.</b> When comparing two configurations, run each case several times.</li>
+<li><b class="r">In an architecture diagram, find what breaks first.</b> When diagnosing, decide whether it is prompt, retrieval, tool or model before fixing.</li>
+<li><b class="r">Never promise that model output will always be correct.</b> Decision records state costs and remaining risks.</li>
+</ol>
+</section>
+
+<section id="c" class="hot">
+<h2>📚 Key words in plain English</h2>
+
+<h3>① Deployment and runtime</h3>
+<ol>
+<li><b>Deployment surface</b>: the door you use Claude through. Anthropic API has the newest features; cloud providers (<b>Amazon Bedrock, Google Vertex AI, Microsoft Foundry</b>) keep data in your cloud but may get features later.</li>
+<li><b>Data residency</b>: data must be processed in a specified place.</li>
+<li><b>Zero data retention</b>: nothing is kept after processing. It is about storage, <b class="r">not location</b>.</li>
+<li><b>Three agent runtimes</b>: ① your own loop on the Messages API; ② Agent SDK (or headless Claude Code) that you host; ③ <b>Managed Agents</b> hosted by Anthropic. Further along = less to run yourself, more of their limits to accept.</li>
+<li><b>Architecture patterns</b>: <b>workflow</b> (code controls the steps), <b>agentic</b> (Claude decides), <b>augmented LLM</b> (plus retrieval, tools, memory), <b>Skills</b> (packaged reusable know-how). Predictability and governance favour workflows.</li>
+<li><b>SLA</b>: a promised service level.</li>
+</ol>
+
+<h3>② Prompting and context</h3>
+<ol>
+<li><b>Model tier</b>: bigger is stronger but dearer and slower. Pick the one meeting all hard limits and say why others fail.</li>
+<li><b>Zero-shot / few-shot</b>: without / with examples. Choose by the failure you see.</li>
+<li><b>Prompt caching</b>: reuse unchanged content. <b class="r">Stable first, changing last</b>; breakpoint at the end of the stable part.</li>
+<li><b>Thinking / effort</b>: more reasoning. Do not pay for it on simple tasks.</li>
+<li><b>Long-task context tools</b>: <b>context editing</b> clears old tool results; <b>memory tool</b> stores facts outside, across sessions; <b>compaction</b> summarises long history.</li>
+</ol>
+
+<h3>③ Integration and reliability</h3>
+<ol>
+<li><b>RAG</b>: retrieve relevant material, then answer from it. <b>Contextual retrieval</b> adds each chunk's background before indexing.</li>
+<li><b>Agentic search</b>: no prebuilt index; the agent searches with tools.</li>
+<li><b>MCP / direct API / agent-to-agent handoff</b>: choose by latency, security and statefulness.</li>
+<li><b>Progressive discovery</b>: load when needed. <b>Monolithic loading</b>: everything up front.</li>
+<li><b>Least privilege</b>: only the tools and permissions the task needs.</li>
+<li><b>Rate limits and backoff</b>: wait and retry, but <b class="r">retrying an action with side effects repeats it</b>.</li>
+<li><b>Idempotency key</b>: an ID per operation; a repeat returns the first result.</li>
+<li><b>Fallback routing</b>: switch to a backup path.</li>
+<li><b>Observability</b>: logs, metrics and traces that reveal silent failures.</li>
+</ol>
+
+<h3>④ Evaluation</h3>
+<ol>
+<li><b>Eval</b>: scored test cases before release: accuracy, <b>groundedness</b>, latency, cost, safety, security.</li>
+<li><b>LLM as judge</b>: biases are <b>position</b>, <b>verbosity</b>, <b>self-preference</b> and <b>judge drift</b>. Calibrate against human scores.</li>
+<li><b>Root-cause isolation</b>: prompt / retrieval / hallucination / tool or subagent error / model mismatch.</li>
+<li><b>Model migration</b>: pin the version, re-tune prompts, re-baseline evals, or defer.</li>
+</ol>
+
+<h3>⑤ Governance and safety</h3>
+<ol>
+<li><b>Prompt injection</b>: hidden commands in outside content: documents, tool output, MCP responses, third-party Skills.</li>
+<li><b>Guardrail</b>: a control that closes a misuse path without hurting legitimate use.</li>
+<li><b>Human-in-the-loop checkpoint</b>: approval before key actions, placed by reversibility and impact.</li>
+<li><b>Compliance controls</b>: residency, retention, PII detection and masking, audit logs, <b>tenant isolation</b>.</li>
+<li><b>Bias sources</b>: <b>data</b>, <b>prompt framing</b>, <b>evaluation design</b>.</li>
+</ol>
+
+<h3>⑥ Communication and productivity</h3>
+<ol>
+<li><b>ADR</b>: what was chosen, why, at what cost, with what remaining risk.</li>
+<li><b>Operational handoff package</b>: assumptions, dependencies, runbooks for the receiving team.</li>
+<li><b>Plugins / marketplace / managed settings</b>: package and distribute Claude Code workflows and enforce settings.</li>
+<li><b>Permission modes</b> (rough guide): <code>default</code> asks; <code>acceptEdits</code> auto-accepts file edits; <code>plan</code> only plans; <code>auto</code> decides automatically; <code>dontAsk</code> never prompts, denies what is not allowed; <code>bypassPermissions</code> allows everything (most dangerous).</li>
+</ol>
+</section>
+
+<section id="d">
+<h2>The 7 domains, objective by objective</h2>
+
+<h3>Domain 3 · Integration (21%, heaviest)</h3>
+<ol>
+<li><b>Least-privilege tools:</b> <b>remove</b>, <b>narrow</b>, or switch to a more <b>context-efficient</b> access pattern.</li>
+<li><b>Authentication and authorisation:</b> spot credential exposure and privilege escalation and mitigate (keep secrets where Claude cannot read them).</li>
+<li><b>Relieve the binding constraint:</b> for accuracy or latency, change retrieval depth, model tier, caching or call pattern, choosing what <b class="r">hurts the other metric least</b>.</li>
+<li><b>Monitoring gaps:</b> a failure went unnoticed → add the signal that would <b>expose that kind of failure</b>.</li>
+<li><b>Retrieval choice:</b> large corpus, predictable queries, speed → prebuilt RAG (contextual retrieval, fallback); smaller or changing → agentic search; tiny → put it all in context.</li>
+<li><b>Connection mechanism:</b> MCP, direct API/CLI or agent handoff, by latency, security, state.</li>
+<li><b>Progressive vs monolithic:</b> small part needed each time → progressive; everything every time → load once (with caching).</li>
+<li><b>Production reliability:</b> from error traces choose rate-limit handling, backoff, <b class="r">idempotency for side effects</b>, fallback routing, without creating duplicates.</li>
+</ol>
+
+<h3>Domain 1 · Solution Design and Architecture (18%)</h3>
+<ol>
+<li><b>Claude vs human tasks:</b> decide by <b class="r">reversibility, stakes and accountability</b>.</li>
+<li><b>End-to-end evaluation:</b> input → processing → output → feedback; check scale, maintainability, access control; find <b class="r">what fails first</b>.</li>
+<li><b>Pattern selection:</b> workflow / agentic / augmented LLM / Skills by reuse, governance and risk.</li>
+<li><b>Orchestrator and subagents:</b> where do task boundaries, control flow or synthesis fail on observability and recovery?</li>
+<li><b>Value-based decisions:</b> the best business outcome within cost or SLA limits.</li>
+<li><b>Surface and runtime:</b> start from <b class="r">residency, compliance, model availability, who operates it</b>; state trade-offs in latency, features, hosting, session state, sandboxing, data custody.</li>
+</ol>
+
+<h3>Domain 4 · Evaluation, Testing and Optimization (17%)</h3>
+<ol>
+<li><b>Coverage gaps:</b> after an incident, find the missing dimension or wrong target and add a metric that <b class="r">catches it before release</b>.</li>
+<li><b>Evals from business processes:</b> they must support decisions; success criteria come from business outcomes; cover the real distribution.</li>
+<li><b>Judge bias fixes:</b> position → swap order; verbosity → control length and clarify criteria; self-preference → different judge or blind scoring; drift → fixed rubric and periodic human calibration.</li>
+<li><b>Comparing configurations:</b> <b class="r">several trials per case</b> to separate the effect from run-to-run variance.</li>
+<li><b>Root cause from logs:</b> different causes need different fixes; not everything is a prompt change.</li>
+<li><b>Cost and latency:</b> use telemetry including <b>cache hit rate</b>; fix the biggest concentration without going below the <b class="r">quality floor</b>.</li>
+<li><b>Version migration:</b> from deprecation dates and regression results: pin / re-tune / re-baseline / defer.</li>
+</ol>
+
+<h3>Domain 5 · Governance, Safety and Risk (16%)</h3>
+<ol>
+<li><b>Guardrail placement:</b> exactly where it closes the described path, without blocking legitimate use.</li>
+<li><b>Injection controls:</b> treat outside content <b class="r">as data, not instructions</b>; limit actions; human check for high risk; delimit untrusted content.</li>
+<li><b>Risk ranking:</b> attack surface, failure modes, token and quota exhaustion, dependency and supply chain; rank by <b>exposure</b>.</li>
+<li><b>Human checkpoints:</b> before <b class="r">irreversible, high-risk</b> actions; let reads and reversible updates pass. A "only when confidence is low" gate is unreliable.</li>
+<li><b>Compliance:</b> choose the control combination that <b class="r">demonstrably</b> meets the obligation.</li>
+<li><b>Bias:</b> identify data, framing or evaluation design bias, then treat that source.</li>
+</ol>
+
+<h3>Domain 2 · Models, Prompting and Context Engineering (13%)</h3>
+<ol>
+<li><b>Model tier:</b> list the <b>hard limits</b>, pick the one meeting all, explain why others fail.</li>
+<li><b>System prompt revision:</b> find what is underspecified; constrain scope, format and behaviour <b>without over-restricting</b>.</li>
+<li><b>Technique choice:</b> zero-shot, few-shot, prompted reasoning vs native thinking, structured output; no wasted tokens.</li>
+<li><b>Token economics:</b> find what can be cut without losing task-relevant information.</li>
+<li><b>Cache breakpoints:</b> stable before dynamic; package reusable parts as modules or Skills.</li>
+<li><b>Long-running agents:</b> set reasoning effort and choose context editing / memory tool / compaction.</li>
+</ol>
+
+<h3>Domain 7 · Developer Productivity and Operational Enablement (8%)</h3>
+<ol>
+<li><b>Packaging and distribution:</b> plugins (skills, hooks, subagents, commands, MCP config), marketplace, managed settings. Decide <b class="r">what is enforced centrally and what teams own</b>; stay safe unattended.</li>
+<li><b>Configuration:</b> permission modes, hooks, subagent definitions, headless / CI runs.</li>
+<li><b>Accountability for AI code:</b> review and ownership <b class="r">stay with people</b>.</li>
+</ol>
+
+<h3>Domain 6 · Stakeholder Communication and Lifecycle (7%)</h3>
+<ol>
+<li><b>Unsupportable commitments:</b> find promises the architecture <b class="r">cannot keep</b> (e.g. "100% correct"); clarify or change the design.</li>
+<li><b>ADRs:</b> add the missing constraint, state <b>trade-offs and residual risk</b>, no overclaiming.</li>
+<li><b>Handoff packages:</b> find missing assumptions, dependencies and runbook content.</li>
+</ol>
+</section>
+
+<section id="h">
+<h2>Easy to confuse</h2>
+<div class="tw"><table>
+<tr><th>Pair</th><th>How to tell</th></tr>
+<tr><td><b>Zero data retention vs residency</b></td><td>Retention = is it kept. Residency = where it is processed.</td></tr>
+<tr><td><b>Anthropic API vs cloud provider</b></td><td>Newest features → Anthropic API. Data must stay in your cloud → provider, accepting lag and possibly running the agent yourself.</td></tr>
+<tr><td><b>Three runtimes</b></td><td>Own loop (most control, most work) → self-hosted SDK → Managed Agents (least work).</td></tr>
+<tr><td><b>Index vs agentic search vs all-in</b></td><td>Large and fast → index; small or changing → search; tiny → all in.</td></tr>
+<tr><td><b>Longer timeout vs idempotency key</b></td><td>Timeouts only lower the odds; <b class="r">the key removes duplicate side effects</b>.</td></tr>
+<tr><td><b>"Check first" prompt vs code</b></td><td>Retries happen in the client; the model never sees the earlier result.</td></tr>
+<tr><td><b>Approve every step vs only irreversible</b></td><td>Gate only what cannot be undone; log the rest.</td></tr>
+<tr><td><b>Confidence gate vs action-risk gate</b></td><td>Self-confidence is unreliable; gate by reversibility.</td></tr>
+<tr><td><b>Judge biases</b></td><td>Position, verbosity, self-preference, drift: each has its own fix.</td></tr>
+<tr><td><b>Eval gap vs weak model</b></td><td>After an incident, first ask whether the evals measured it.</td></tr>
+<tr><td><b>Data vs framing vs eval design bias</b></td><td>Skewed data / leading wording / unfair test set or rubric.</td></tr>
+<tr><td><b>Context editing vs memory vs compaction</b></td><td>Clear old results / store outside / summarise history.</td></tr>
+<tr><td><b>Central vs team control</b></td><td>Safety, compliance, effects on others → central. Style and habits → teams.</td></tr>
+</table></div>
+</section>
+
+<section id="i">
+<h2>Options like these are usually wrong</h2>
+<ol>
+<li>"All requirements met with no trade-off".</li>
+<li>Using zero data retention to satisfy data residency.</li>
+<li>Mirroring documents into your cloud while model inputs still leave it.</li>
+<li>Preventing double charges or overreach by telling the model in a prompt.</li>
+<li>Fixing duplicate payments with only longer timeouts and fewer retries.</li>
+<li>Removing all approvals and relying on audit logs afterwards.</li>
+<li>Asking for approval only when the model reports low confidence.</li>
+<li>Giving the agent all tools and maximum permission.</li>
+<li>Treating retrieved content as instructions.</li>
+<li>Reaching for a bigger model before checking evals and root cause.</li>
+<li>Comparing configurations with one run per case.</li>
+<li>Promising the customer that output is always correct.</li>
+</ol>
+</section>
+
+<section id="j">
+<h2>Clue in the question → think of</h2>
+<div class="tw"><table>
+<tr><th>Clue</th><th>Think of</th></tr>
+<tr><td>Data must stay inside our cloud boundary</td><td>Cloud provider surface; accept feature lag and own the runtime</td></tr>
+<tr><td>Timeout then retry, duplicate payments or emails</td><td>Idempotency key</td></tr>
+<tr><td>Approval backlog</td><td>Gate only irreversible actions</td></tr>
+<tr><td>Retrieved documents, tool results, third-party Skills</td><td>Prompt injection: data, not instructions</td></tr>
+<tr><td>Incident the eval set missed</td><td>Add the missing dimension</td></tr>
+<tr><td>Judge disagrees with humans</td><td>Identify the bias, fix it, calibrate</td></tr>
+<tr><td>Comparing two prompts or configs</td><td>Repeated trials per case</td></tr>
+<tr><td>Model deprecation</td><td>Pin / re-tune / re-baseline / defer</td></tr>
+<tr><td>High latency or cost</td><td>Telemetry and cache hit rate</td></tr>
+<tr><td>Failure nobody noticed</td><td>Instrumentation</td></tr>
+<tr><td>Diagram plus rising load</td><td>The first component to fail</td></tr>
+<tr><td>Huge, tiny or fast-changing corpus</td><td>Index / all in context / search live</td></tr>
+<tr><td>Rolling Claude Code out company-wide</td><td>Plugins + managed settings</td></tr>
+<tr><td>Problem in AI-generated code</td><td>Human review and ownership</td></tr>
+<tr><td>SLA promises 100% correctness</td><td>Unsupportable: clarify or change</td></tr>
+<tr><td>Handoff to operations</td><td>Missing assumptions, dependencies, runbooks</td></tr>
+<tr><td>Large differences between groups</td><td>Bias source</td></tr>
+<tr><td>Many customers on one system</td><td>Tenant isolation</td></tr>
+</table></div>
+</section>
+
+<section id="e">
+<h2>Official 3 sample questions: one-line answers</h2>
+<ol>
+<li>Data must stay in the company's cloud, yet they want newest features → use the cloud provider surface, accept lag and own runtime and session state (<b>A</b>). <span class="note">(Zero retention is about storage; mirroring documents still sends inputs out; "no trade-off" is a trap.)</span></li>
+<li>Duplicate reimbursements after client timeouts → idempotency key on each payment call (<b>B</b>). <span class="note">(Longer timeouts only lower the odds; batch does not suit it; the model cannot see client-side retries.)</span></li>
+<li>Approval queue after gating every step → keep pre-approval only for the billing change, which charges at once; restrict email to the address on file and revert contact edits from audit logs (<b>B</b>). <span class="note">(Removing all gates cannot stop the charge; gating only the plan still delays and may drift; self-confidence is unreliable.)</span></li>
+</ol>
+</section>
+
+<section id="g">
+<h2>The day before</h2>
+<ol>
+<li>Read "Top 10" twice and explain each with the 3 samples.</li>
+<li>Read "Easy to confuse" and "Usually wrong" once each.</li>
+<li>Glance at the CCAR-F "Top 10".</li>
+<li>Prioritise Integration, Solution Design, Governance and Safety: more than half the score together.</li>
+<li>While answering, mark the <b class="r">hardest constraint</b> and the <b class="r">irreversible action</b>.</li>
+<li>First cross out options that say "no trade-off at all", "just fix the prompt" or "zero data retention covers residency".</li>
+<li>10 questions are unscored; do not panic at unfamiliar ones.</li>
+</ol>
+</section>
+</main>
+</body>
+</html>
